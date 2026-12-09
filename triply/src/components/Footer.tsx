@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
+import { AURORA_CTA_CLASS, AURORA_TEXT_GRADIENT } from "@/lib/uiColors";
 
 export default function Footer() {
   return (
@@ -16,7 +17,7 @@ export default function Footer() {
               <h2 className="mt-8 max-w-3xl text-5xl font-light leading-[0.95] tracking-[-0.04em] md:text-7xl">
                 Your next
                 <br />
-                <span className="bg-gradient-to-r from-white via-white/80 to-white/30 bg-clip-text text-transparent">
+                <span className={`${AURORA_TEXT_GRADIENT} font-normal`}>
                   adventure awaits.
                 </span>
               </h2>
@@ -29,10 +30,10 @@ export default function Footer() {
 
               <Link
                 href="/plan"
-                className="group mt-10 inline-flex items-center gap-4 rounded-full border border-white/20 bg-white/[0.04] px-7 py-3.5 text-sm text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-black hover:shadow-[0_0_25px_rgba(255,255,255,0.3)] active:scale-95"
+                className={`group mt-10 inline-flex items-center gap-4 rounded-full px-7 py-3.5 text-sm ${AURORA_CTA_CLASS}`}
               >
                 <span>Plan a trip</span>
-                <span className="transition-transform duration-300 group-hover:translate-x-1.5">
+                <span className="transition-transform duration-300 group-hover:translate-x-1.5 font-bold">
                   →
                 </span>
               </Link>

@@ -7,7 +7,7 @@ import { destinations } from "@/data/destinations";
 import { isSaved, toggleSaved } from "@/lib/savedStorage";
 import { showToast } from "@/components/ui/Toast";
 import TripBudgetCalculator from "@/components/TripBudgetCalculator";
-import { getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
+import { AURORA_CTA_CLASS, getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
 
 
 export const QUICKVIEW_EVENT = "triply-open-quickview";
@@ -274,7 +274,7 @@ export default function DestinationQuickViewModal() {
               <Link
                 href={`/plan/${destination.slug}`}
                 onClick={() => setActiveSlug(null)}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 px-6 py-2.5 text-xs font-semibold text-black shadow-[0_0_20px_rgba(52,211,153,0.35)] transition-all hover:opacity-95 active:scale-95"
+                className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs ${AURORA_CTA_CLASS}`}
               >
                 <span>Plan Trip Now</span>
                 <span>→</span>

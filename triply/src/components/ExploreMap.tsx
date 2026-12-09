@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { destinations as allDestinations } from "@/data/destinations";
 import { CONTINENTS, STATES_AND_REGIONS, ContinentData, StateRegionData } from "@/data/mapHierarchy";
+import { AURORA_CTA_CLASS, getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
 
 type Destination = (typeof allDestinations)[number];
 type Place = Destination["places"][number];
@@ -45,13 +46,10 @@ export default function ExploreMap({ destinations }: ExploreMapProps) {
 
   const selectedDestination =
     destinations.find((d) => d.slug === selectedSlug) || destinations[0] || null;
-
-  const categoryColors: Record<string, { bg: string; text: string; glow: string; border: string }> = {
-    Nature: { bg: "bg-emerald-500", text: "text-emerald-400", glow: "rgba(16, 185, 129, 0.7)", border: "border-emerald-400" },
-    Mountains: { bg: "bg-cyan-500", text: "text-cyan-400", glow: "rgba(6, 182, 212, 0.7)", border: "border-cyan-400" },
-    Cities: { bg: "bg-amber-500", text: "text-amber-400", glow: "rgba(245, 158, 11, 0.7)", border: "border-amber-400" },
-    Coastal: { bg: "bg-sky-500", text: "text-sky-400", glow: "rgba(14, 165, 233, 0.7)", border: "border-sky-400" },
-  };
+  const selectedTheme = selectedDestination ? getCategoryTheme(selectedDestination.category) : null;
+  const selectedClimate = selectedDestination
+    ? getClimateBadge(selectedDestination.temperature)
+    : null;
 
   // Zoom buttons
   const handleZoomIn = () => {
@@ -381,7 +379,7 @@ export default function ExploreMap({ destinations }: ExploreMapProps) {
           >
             {destinations.map((dest) => {
               const isSelected = selectedSlug === dest.slug;
-              const colors = categoryColors[dest.category] || categoryColors.Nature;
+              const theme = getCategoryTheme(dest.category);
 
               return (
                 <div
@@ -402,7 +400,7 @@ export default function ExploreMap({ destinations }: ExploreMapProps) {
                     {isSelected && (
                       <span
                         className="absolute -inset-3.5 rounded-full animate-ping opacity-60 pointer-events-none"
-                        style={{ backgroundColor: colors.glow }}
+                        style={{ backgroundColor: theme.glow }}
                       />
                     )}
 
@@ -635,7 +633,7 @@ export default function ExploreMap({ destinations }: ExploreMapProps) {
                 </Link>
                 <Link
                   href={`/plan/${selectedPlace.destination.slug}`}
-                  className="rounded-full bg-white px-3 py-1 text-xs font-medium text-black hover:bg-neutral-200 transition"
+                  className={`rounded-full px-3.5 py-1.5 text-xs ${AURORA_CTA_CLASS}`}
                 >
                   Plan Trip
                 </Link>
@@ -645,7 +643,7 @@ export default function ExploreMap({ destinations }: ExploreMapProps) {
         )}
 
         {/* Selected Destination Spotlight Card (Tier 2/3) */}
-        {selectedDestination && !selectedPlace && (
+        {selectedDestination && selectedTheme && selectedClimate && !selectedPlace && (
           <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 z-40 max-w-sm sm:max-w-md w-full animate-fade-in">
             <div className="group overflow-hidden rounded-3xl border border-white/20 bg-neutral-950/95 p-4 shadow-[0_25px_60px_rgba(0,0,0,0.95)] backdrop-blur-2xl transition-all duration-300">
               <div className="flex gap-4">
@@ -658,8 +656,8 @@ export default function ExploreMap({ destinations }: ExploreMapProps) {
                     sizes="128px"
                     className="object-cover transition-transform duration-700 group-hover:scale-108"
                   />
-                  <span className="absolute top-2 left-2 rounded-full border border-white/20 bg-black/60 px-2 py-0.5 text-[9px] uppercase tracking-wider text-white backdrop-blur-md">
-                    {selectedDestination.category}
+                  <span className={`absolute top-2 left-2 rounded-full border px-2 py-0.5 text-[9px] uppercase tracking-wider backdrop-blur-md font-medium ${selectedTheme.badge}`}>
+                    {selectedTheme.icon} {selectedDestination.category}
                   </span>
                 </div>
 
@@ -670,7 +668,9 @@ export default function ExploreMap({ destinations }: ExploreMapProps) {
                       <p className="text-[10px] uppercase tracking-[0.25em] text-white/40">
                         {selectedDestination.country}
                       </p>
-                      <span className="text-xs text-amber-300">★ {selectedDestination.rating}</span>
+                      <span className="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+                        ★ {selectedDestination.rating}
+                      </span>
                     </div>
 
                     <h3 className="mt-1 text-lg sm:text-xl font-light text-white truncate">
@@ -682,13 +682,14 @@ export default function ExploreMap({ destinations }: ExploreMapProps) {
                     </p>
                   </div>
 
-                  <div className="mt-2.5 flex items-center gap-2">
-                    <span className="text-xs text-white/50 font-mono">
-                      {selectedDestination.temperature}
+                  <div className="mt-2.5 flex items-center gap-2 flex-wrap">
+                    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-mono ${selectedClimate.badge}`}>
+                      <span>{selectedClimate.icon}</span>
+                      <span>{selectedDestination.temperature}</span>
                     </span>
                     <span className="text-white/20">•</span>
                     <span className="text-xs text-emerald-400/90 font-medium">
-                      {selectedDestination.places.length} places (zoom in to reveal)
+                      {selectedDestination.places.length} places (zoom in)
                     </span>
                   </div>
                 </div>
@@ -705,7 +706,7 @@ export default function ExploreMap({ destinations }: ExploreMapProps) {
 
                 <Link
                   href={`/plan/${selectedDestination.slug}`}
-                  className="rounded-full bg-white px-3 py-2 text-center text-xs font-medium text-black transition hover:bg-neutral-200"
+                  className={`rounded-full px-3 py-2 text-center text-xs ${AURORA_CTA_CLASS}`}
                 >
                   Plan Trip →
                 </Link>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
+import { AURORA_CTA_CLASS, AURORA_TEXT_GRADIENT } from "@/lib/uiColors";
 
 export default function CTA() {
   return (
@@ -29,7 +30,7 @@ export default function CTA() {
 
             <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-light tracking-tight md:text-6xl">
               Your next adventure is{" "}
-              <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-sky-300 bg-clip-text text-transparent font-normal">
+              <span className={`${AURORA_TEXT_GRADIENT} font-normal`}>
                 waiting.
               </span>
             </h2>
@@ -41,7 +42,7 @@ export default function CTA() {
             <div className="mt-10">
               <Link
                 href="/plan"
-                className="group/btn relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-emerald-300 via-teal-200 to-sky-300 px-8 py-4 text-base font-semibold text-black shadow-[0_0_30px_rgba(52,211,153,0.35)] transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_45px_rgba(52,211,153,0.55)] active:scale-95"
+                className={`group/btn relative inline-flex items-center gap-3 overflow-hidden rounded-full px-8 py-4 text-base ${AURORA_CTA_CLASS}`}
               >
                 <span>Plan a Trip</span>
                 <span className="transition-transform duration-300 group-hover/btn:translate-x-1.5 font-bold">

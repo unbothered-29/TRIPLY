@@ -1,11 +1,13 @@
 import Reveal from "@/components/ui/Reveal";
+import { AURORA_TEXT_GRADIENT } from "@/lib/uiColors";
 
 const features = [
   {
     number: "01",
     title: "Discover",
     icon: "🧭",
-    accent: "text-emerald-400",
+    arrowHover: "group-hover:text-emerald-400",
+    hoverBar: "from-emerald-400/70",
     badge: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
     description:
       "Find inspiring destinations and discover places worth adding to your next adventure.",
@@ -14,7 +16,8 @@ const features = [
     number: "02",
     title: "Plan",
     icon: "📅",
-    accent: "text-sky-400",
+    arrowHover: "group-hover:text-sky-400",
+    hoverBar: "from-sky-400/70",
     badge: "border-sky-500/30 bg-sky-500/10 text-sky-300",
     description:
       "Explore destinations and gather ideas to help you build the perfect trip.",
@@ -23,7 +26,8 @@ const features = [
     number: "03",
     title: "Remember",
     icon: "✨",
-    accent: "text-amber-400",
+    arrowHover: "group-hover:text-amber-400",
+    hoverBar: "from-amber-400/70",
     badge: "border-amber-500/30 bg-amber-500/10 text-amber-300",
     description:
       "Keep your favorite destinations in one place so you can come back to them later.",
@@ -48,7 +52,7 @@ export default function Features() {
             <h2 className="mt-5 text-4xl font-light leading-tight tracking-tight md:text-6xl lg:text-7xl">
               Travel planning,
               <br />
-              <span className="bg-gradient-to-r from-white via-white/80 to-white/40 bg-clip-text text-transparent">
+              <span className={`${AURORA_TEXT_GRADIENT} font-normal`}>
                 simplified.
               </span>
             </h2>
@@ -82,7 +86,7 @@ export default function Features() {
                     </span>
                   </div>
 
-                  <span className={`text-xl text-white/20 transition-all duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5 group-hover:${feature.accent}`}>
+                  <span className={`text-xl text-white/20 transition-all duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5 ${feature.arrowHover}`}>
                     ↗
                   </span>
                 </div>
@@ -98,7 +102,7 @@ export default function Features() {
                 </p>
 
                 {/* Subtle active accent indicator */}
-                <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r from-white/60 to-transparent transition-all duration-500 group-hover:w-full" />
+                <div className={`absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r ${feature.hoverBar} to-transparent transition-all duration-500 group-hover:w-full`} />
               </article>
             </Reveal>
           ))}

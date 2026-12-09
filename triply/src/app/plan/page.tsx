@@ -5,13 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { destinations } from "@/data/destinations";
 import Reveal from "@/components/ui/Reveal";
 import TripBudgetCalculator from "@/components/TripBudgetCalculator";
+import { AURORA_CTA_CLASS, AURORA_TEXT_GRADIENT, getCategoryTheme } from "@/lib/uiColors";
 
-const INTEREST_OPTIONS = [
-  { id: "Nature", icon: "🌲", active: "border-emerald-400/60 bg-emerald-500/15 text-emerald-300 shadow-[0_0_18px_rgba(52,211,153,0.25)] font-medium" },
-  { id: "Food", icon: "🍜", active: "border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-[0_0_18px_rgba(251,191,36,0.25)] font-medium" },
-  { id: "Culture", icon: "🏛️", active: "border-purple-400/60 bg-purple-500/15 text-purple-300 shadow-[0_0_18px_rgba(168,85,247,0.25)] font-medium" },
-  { id: "Adventure", icon: "🧗", active: "border-sky-400/60 bg-sky-500/15 text-sky-300 shadow-[0_0_18px_rgba(56,189,248,0.25)] font-medium" },
-];
+const INTEREST_OPTIONS = ["Nature", "Food", "Culture", "Adventure"];
 
 function PlanForm() {
   const router = useRouter();
@@ -139,22 +135,23 @@ function PlanForm() {
         </div>
 
         <div className="mt-4 flex flex-wrap gap-3">
-          {INTEREST_OPTIONS.map((item) => {
-            const selected = interests.includes(item.id);
+          {INTEREST_OPTIONS.map((interest) => {
+            const selected = interests.includes(interest);
+            const theme = getCategoryTheme(interest);
 
             return (
               <button
-                key={item.id}
+                key={interest}
                 type="button"
-                onClick={() => toggleInterest(item.id)}
+                onClick={() => toggleInterest(interest)}
                 className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm transition-all duration-300 active:scale-95 ${
                   selected
-                    ? item.active
+                    ? theme.activeFilter
                     : "border-white/10 bg-white/[0.03] text-white/50 hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
                 }`}
               >
-                <span>{item.icon}</span>
-                <span>{item.id}</span>
+                <span>{theme.icon}</span>
+                <span>{interest}</span>
               </button>
             );
           })}
@@ -202,7 +199,7 @@ function PlanForm() {
       <div className="border-t border-white/10 pt-8">
         <button
           type="submit"
-          className="group relative flex items-center gap-4 overflow-hidden rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-300 px-8 py-4 text-sm font-semibold text-black shadow-[0_0_30px_rgba(52,211,153,0.35)] transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_40px_rgba(52,211,153,0.55)] active:scale-95"
+          className={`group relative flex items-center gap-4 overflow-hidden rounded-full px-8 py-4 text-sm ${AURORA_CTA_CLASS}`}
         >
           <span>Generate tailored itinerary</span>
           <span className="transition-transform duration-300 group-hover:translate-x-1.5 font-bold">
@@ -235,7 +232,7 @@ export default function PlanPage() {
             <h1 className="mt-8 text-5xl font-light leading-[0.95] tracking-[-0.04em] md:text-7xl">
               Plan your
               <br />
-              <span className="bg-gradient-to-r from-white via-white/80 to-white/35 bg-clip-text text-transparent">
+              <span className={`${AURORA_TEXT_GRADIENT} font-normal`}>
                 next journey.
               </span>
             </h1>

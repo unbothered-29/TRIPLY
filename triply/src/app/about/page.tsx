@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Globe from "@/components/ui/globe";
 import Reveal from "@/components/ui/Reveal";
+import { AURORA_TEXT_GRADIENT } from "@/lib/uiColors";
 
 const principles = [
   {
@@ -51,7 +52,7 @@ export default function AboutPage() {
               <h1 className="mt-8 max-w-4xl text-5xl font-light leading-[0.95] tracking-[-0.04em] md:text-7xl lg:text-[7rem]">
                 Travel begins
                 <br />
-                <span className="bg-gradient-to-r from-white via-white/80 to-white/35 bg-clip-text text-transparent">
+                <span className={`${AURORA_TEXT_GRADIENT} font-normal`}>
                   with curiosity.
                 </span>
               </h1>

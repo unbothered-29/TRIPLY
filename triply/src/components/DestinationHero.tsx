@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import SaveButton from "@/components/SaveButton";
-import { getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
+import { AURORA_CTA_CLASS, getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
 
 type DestinationHeroProps = {
   destination: {
@@ -130,7 +130,7 @@ export default function DestinationHero({
                   {/* Plan your trip */}
                   <Link
                     href={`/plan/${destination.slug}`}
-                    className="group/plan flex items-center gap-3 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 px-7 py-3 text-sm font-semibold text-black shadow-[0_0_25px_rgba(52,211,153,0.35)] transition-all duration-300 hover:opacity-95 hover:shadow-[0_0_35px_rgba(52,211,153,0.5)] active:scale-95"
+                    className={`group/plan flex items-center gap-3 rounded-full px-7 py-3 text-sm ${AURORA_CTA_CLASS}`}
                   >
                     <span>Plan this trip</span>
                     <span className="transition-transform duration-300 group-hover/plan:translate-x-1">

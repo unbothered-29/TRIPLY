@@ -7,7 +7,7 @@ import { destinations } from "@/data/destinations";
 import Reveal from "@/components/ui/Reveal";
 import ExploreMap from "@/components/ExploreMap";
 import { openQuickView } from "@/components/DestinationQuickViewModal";
-import { getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
+import { AURORA_TEXT_GRADIENT, getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
 
 export default function ExplorePage() {
   const [search, setSearch] = useState("");
@@ -71,7 +71,7 @@ export default function ExplorePage() {
               <h1 className="max-w-5xl text-4xl font-light leading-[0.95] tracking-[-0.045em] md:text-6xl lg:text-[6rem]">
                 Discover your
                 <br />
-                <span className="bg-gradient-to-r from-white via-white/80 to-white/35 bg-clip-text text-transparent">
+                <span className={`${AURORA_TEXT_GRADIENT} font-normal`}>
                   next destination.
                 </span>
               </h1>
@@ -123,27 +123,29 @@ export default function ExplorePage() {
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
             {/* Category Filter Pills */}
             <div className="flex flex-wrap items-center gap-2">
-              {[
-                { label: "All", icon: "✦", activeClass: "border-white bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.3)] font-semibold" },
-                { label: "Nature", icon: "🌿", activeClass: "border-emerald-400 bg-emerald-500/20 text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.35)] font-semibold" },
-                { label: "Mountains", icon: "🏔️", activeClass: "border-cyan-400 bg-cyan-500/20 text-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.35)] font-semibold" },
-                { label: "Cities", icon: "🌆", activeClass: "border-violet-400 bg-violet-500/20 text-violet-300 shadow-[0_0_20px_rgba(139,92,246,0.35)] font-semibold" },
-                { label: "Coastal", icon: "🌊", activeClass: "border-sky-400 bg-sky-500/20 text-sky-300 shadow-[0_0_20px_rgba(14,165,233,0.35)] font-semibold" },
-              ].map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => setCategory(item.label)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs transition-all duration-300 active:scale-95 ${
-                    category === item.label
-                      ? item.activeClass
-                      : "border-white/10 bg-white/[0.02] text-white/50 hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
-                  }`}
-                >
-                  <span>{item.icon}</span>
-                  <span>{item.label}</span>
-                </button>
-              ))}
+              {["All", "Nature", "Mountains", "Cities", "Coastal"].map((label) => {
+                const theme = label === "All" ? null : getCategoryTheme(label);
+                const icon = theme ? theme.icon : "✦";
+                const activeClass = theme
+                  ? theme.activeFilter
+                  : "border-white bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.3)] font-semibold";
+
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setCategory(label)}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs transition-all duration-300 active:scale-95 ${
+                      category === label
+                        ? activeClass
+                        : "border-white/10 bg-white/[0.02] text-white/50 hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
+                    }`}
+                  >
+                    <span>{icon}</span>
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* View Mode Switcher (Grid vs Interactive Map) */}

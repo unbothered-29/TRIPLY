@@ -23,7 +23,7 @@ import {
 import BucketListRouteMap from "@/components/BucketListRouteMap";
 import { showToast } from "@/components/ui/Toast";
 import { useIsMounted } from "@/lib/useIsMounted";
-import { getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
+import { AURORA_CTA_CLASS, AURORA_TEXT_GRADIENT, getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
 
 // Curated starter journeys for inspiration
 const CURATED_JOURNEYS = [
@@ -240,7 +240,7 @@ Planned on Triply (Travel Begins with Curiosity)`;
 
             <h1 className="mt-4 text-4xl font-light tracking-tight text-white md:text-6xl lg:text-7xl">
               My Trips &{" "}
-              <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-sky-300 bg-clip-text text-transparent font-normal">
+              <span className={`${AURORA_TEXT_GRADIENT} font-normal`}>
                 Bucket List
               </span>
             </h1>
@@ -750,7 +750,7 @@ Planned on Triply (Travel Begins with Curiosity)`;
                           <div className="flex flex-wrap items-center gap-2">
                             <Link
                               href={`/plan/${item.slug}`}
-                              className="rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 px-4 py-2 text-xs font-semibold text-black transition-all hover:brightness-110 active:scale-95 shadow-[0_0_20px_rgba(52,211,153,0.3)]"
+                              className={`rounded-full px-4 py-2 text-xs ${AURORA_CTA_CLASS}`}
                             >
                               Build Itinerary →
                             </Link>

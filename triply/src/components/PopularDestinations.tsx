@@ -5,7 +5,7 @@ import Link from "next/link";
 import { destinations } from "@/data/destinations";
 import Reveal from "@/components/ui/Reveal";
 import { openQuickView } from "@/components/DestinationQuickViewModal";
-import { getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
+import { AURORA_TEXT_GRADIENT, getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
 
 export default function PopularDestinations() {
   const featuredDestination = destinations[0];
@@ -30,7 +30,10 @@ export default function PopularDestinations() {
               </p>
 
               <h2 className="mt-4 text-4xl font-light tracking-tight md:text-6xl">
-                Places worth going.
+                Places{" "}
+                <span className={`${AURORA_TEXT_GRADIENT} font-normal`}>
+                  worth going.
+                </span>
               </h2>
             </div>
 

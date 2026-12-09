@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { destinations } from "@/data/destinations";
-import { getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
+import { AURORA_CTA_CLASS, AURORA_TEXT_GRADIENT, getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
 
 export default function Hero() {
   const [mousePosition, setMousePosition] = useState({
@@ -207,7 +207,7 @@ export default function Hero() {
           >
             Explore the world.
             <br />
-            <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-sky-300 bg-clip-text text-transparent">
+            <span className={`${AURORA_TEXT_GRADIENT} font-normal`}>
               Plan your adventure.
             </span>
           </h1>
@@ -227,17 +227,17 @@ export default function Hero() {
           >
             <Link
               href="/explore"
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/30 bg-white/10 px-8 py-4 text-sm md:text-base font-light text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-black hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] active:scale-95"
+              className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-8 py-4 text-sm md:text-base ${AURORA_CTA_CLASS}`}
             >
               <span>Explore destinations</span>
-              <span className="transition-transform duration-300 group-hover:translate-x-1.5">
+              <span className="transition-transform duration-300 group-hover:translate-x-1.5 font-bold">
                 →
               </span>
             </Link>
 
             <Link
               href="/plan"
-              className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-transparent px-7 py-4 text-sm md:text-base font-light text-white/70 transition-all duration-300 hover:border-white/30 hover:bg-white/[0.04] hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-7 py-4 text-sm md:text-base font-light text-white/85 backdrop-blur-md transition-all duration-300 hover:border-white/40 hover:bg-white/[0.1] hover:text-white active:scale-95"
             >
               <span>Start Planning</span>
             </Link>

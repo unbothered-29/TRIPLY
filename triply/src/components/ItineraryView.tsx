@@ -11,7 +11,7 @@ import ExportItineraryModal from "@/components/ExportItineraryModal";
 import { showToast } from "@/components/ui/Toast";
 import { useIsMounted } from "@/lib/useIsMounted";
 import { downloadIcsFile } from "@/lib/itineraryExporter";
-import { getCategoryTheme } from "@/lib/uiColors";
+import { AURORA_CTA_CLASS, getCategoryTheme, getClimateBadge } from "@/lib/uiColors";
 
 interface ItineraryViewProps {
   itinerary: GeneratedItinerary;
@@ -417,6 +417,8 @@ export default function ItineraryView({ itinerary }: ItineraryViewProps) {
   };
 
   const visibleDays = selectedDay === "all" ? days : days.filter((d) => d.day === selectedDay);
+  const destTheme = getCategoryTheme(destination.category);
+  const destClimate = getClimateBadge(destination.temperature);
 
   const totalSlotsCount = days.reduce((acc, d) => acc + d.slots.length, 0);
   const completedCount = mounted ? Object.values(completedActivities).filter(Boolean).length : 0;
@@ -469,7 +471,7 @@ export default function ItineraryView({ itinerary }: ItineraryViewProps) {
               <button
                 type="button"
                 onClick={() => setExportModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white px-4 py-2 text-xs font-semibold text-black shadow-[0_0_20px_rgba(255,255,255,0.25)] transition-all duration-300 hover:bg-neutral-200 active:scale-95"
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs ${AURORA_CTA_CLASS}`}
               >
                 <span>📤</span>
                 <span>Export Itinerary</span>
@@ -530,8 +532,8 @@ export default function ItineraryView({ itinerary }: ItineraryViewProps) {
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black/60 hidden lg:block" />
 
               <div className="absolute bottom-8 left-8 right-8">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/60 px-3.5 py-1 text-[11px] uppercase tracking-wider text-white backdrop-blur-md">
-                  <span>✦ Tailored Itinerary & Route</span>
+                <div className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] uppercase tracking-wider backdrop-blur-md font-medium ${destTheme.badge}`}>
+                  <span>{destTheme.icon} {destination.category} • Tailored Itinerary</span>
                 </div>
                 <h1 className="mt-3 text-5xl font-light tracking-tight text-white md:text-7xl">
                   {destination.name}
@@ -562,22 +564,33 @@ export default function ItineraryView({ itinerary }: ItineraryViewProps) {
 
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
                     <span className="text-xs text-white/40">Expected Climate</span>
-                    <span className="text-sm font-medium text-white/90">
-                      🌡️ {destination.temperature} • {destination.category}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${destClimate.badge}`}>
+                        <span>{destClimate.icon}</span>
+                        <span>{destination.temperature}</span>
+                      </span>
+                      <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${destTheme.badge}`}>
+                        <span>{destTheme.icon}</span>
+                        <span>{destination.category}</span>
+                      </span>
+                    </div>
                   </div>
 
                   <div className="border-b border-white/10 pb-3">
                     <span className="text-xs text-white/40 block mb-2">Selected Interests</span>
                     <div className="flex flex-wrap gap-1.5">
-                      {interests.map((interest) => (
-                        <span
-                          key={interest}
-                          className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs text-white/80"
-                        >
-                          {interest}
-                        </span>
-                      ))}
+                      {interests.map((interest) => {
+                        const interestTheme = getCategoryTheme(interest);
+                        return (
+                          <span
+                            key={interest}
+                            className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium ${interestTheme.badge}`}
+                          >
+                            <span>{interestTheme.icon}</span>
+                            <span>{interest}</span>
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -1180,7 +1193,7 @@ export default function ItineraryView({ itinerary }: ItineraryViewProps) {
               <button
                 type="button"
                 onClick={() => setExportModalOpen(true)}
-                className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 text-xs font-semibold text-black shadow-[0_0_25px_rgba(255,255,255,0.3)] transition-all hover:bg-neutral-200 active:scale-95"
+                className={`flex-1 md:flex-initial inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs ${AURORA_CTA_CLASS}`}
               >
                 <span>📤</span>
                 <span>Export Options</span>
@@ -1219,7 +1232,10 @@ export default function ItineraryView({ itinerary }: ItineraryViewProps) {
       {/* Edit Activity Modal Dialog */}
       {editingItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="edit-activity-title"
+          className="print:hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in"
           onClick={(e) => {
             if (e.target === e.currentTarget) setEditingItem(null);
           }}
@@ -1230,7 +1246,7 @@ export default function ItineraryView({ itinerary }: ItineraryViewProps) {
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
                   Day {editingItem.dayNumber} • Slot #{editingItem.slotIndex + 1}
                 </span>
-                <h3 className="text-xl font-light text-white">Edit Activity</h3>
+                <h3 id="edit-activity-title" className="text-xl font-light text-white">Edit Activity</h3>
               </div>
               <button
                 type="button"
