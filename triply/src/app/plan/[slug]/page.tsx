@@ -21,13 +21,29 @@ export async function generateMetadata({
 
   if (!destination) {
     return {
-      title: "Itinerary Not Found | Triply",
+      title: "Itinerary Not Found",
     };
   }
 
   return {
-    title: `${destination.name} Travel Itinerary | Triply`,
-    description: `Customized day-by-day travel itinerary for ${destination.name}, ${destination.country}. Explore curated activities, places, and tips.`,
+    title: `${destination.name} Travel Itinerary`,
+    description: `Customized day-by-day travel itinerary for ${destination.name}, ${destination.country}. Explore curated activities, smart packing checklists, and trip budget estimates.`,
+    openGraph: {
+      title: `${destination.name} Travel Itinerary | Triply`,
+      description: `Custom day-by-day schedule and travel planner for ${destination.name}, ${destination.country}.`,
+      images: [
+        {
+          url: destination.image,
+          alt: `${destination.name}, ${destination.country} Itinerary`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${destination.name} Travel Itinerary | Triply`,
+      description: `Custom day-by-day schedule and travel planner for ${destination.name}, ${destination.country}.`,
+      images: [destination.image],
+    },
   };
 }
 

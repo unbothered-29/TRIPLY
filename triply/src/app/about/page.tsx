@@ -1,7 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Globe from "@/components/ui/globe";
 import Reveal from "@/components/ui/Reveal";
 import { AURORA_TEXT_GRADIENT } from "@/lib/uiColors";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Travel begins with curiosity. Learn how Triply brings destination discovery, thoughtful itinerary planning, and bucket-list curation into one calm space.",
+  openGraph: {
+    title: "About Triply",
+    description:
+      "Discover Triply's philosophy: planning a trip should feel like the beginning of the journey, not a chore.",
+  },
+};
 
 const principles = [
   {

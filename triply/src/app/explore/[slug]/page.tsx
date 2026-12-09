@@ -18,13 +18,29 @@ export async function generateMetadata({
 
   if (!destination) {
     return {
-      title: "Destination Not Found | Triply",
+      title: "Destination Not Found",
     };
   }
 
   return {
-    title: `${destination.name} | Triply`,
+    title: `${destination.name}, ${destination.country}`,
     description: destination.description,
+    openGraph: {
+      title: `${destination.name}, ${destination.country} — Travel Guide | Triply`,
+      description: destination.tagline,
+      images: [
+        {
+          url: destination.image,
+          alt: `${destination.name}, ${destination.country}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${destination.name}, ${destination.country} | Triply`,
+      description: destination.tagline,
+      images: [destination.image],
+    },
   };
 }
 
